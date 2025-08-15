@@ -1,0 +1,59 @@
+[project]
+name="job_tracker"
+dynamic = ["version"]
+description = "create job filter and tracker using LLM"
+requires-python = ">=3.10"
+authors = [
+    {name = "henry wu", email = "henry.wu.0914@gmail.com"},
+]
+readme = "README.md"
+dependencies = [
+    "uv",
+    "pandas",
+    "numpy",
+    "scikit-learn",
+    "xgboost",
+    "lightgbm",
+    "langchain",
+    "langchain-openai", 
+    "langchain-anthropic",
+    "python-dotenv"
+]
+
+[project.scripts]
+job_tracker = "job_tracker.main:main"
+
+[project.optional-dependencies]
+dev = [
+    "isort",
+    "ruff",
+    "pytest",
+    "pytest-cov",
+    "coverage"
+]
+
+
+[tool.uv]
+no-binary = false
+
+[build-system]
+requires = ["setuptools", "setuptools-scm"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools_scm]
+# This automatically uses git tags for versioning
+
+[tool.setuptools.package-data]
+"job_tracker" = [ 'data/*', 'config/*.yaml']
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["job_tracker", "job_tracker.*"]
+exclude = ["tests", "tests.*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff.format]
+docstring-code-format=true
+indent-style = "tab"
